@@ -1,0 +1,33 @@
+# =========================
+# Python / Virtual Environment
+# =========================
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+
+# =========================
+# Database files (if any local DB files)
+# =========================
+*.db
+*.sqlite3
+
+# =========================
+# OS-specific files
+# =========================
+desktop.ini
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDE / Editor folders (optional)
+# =========================
+.vscode/
+.idea/

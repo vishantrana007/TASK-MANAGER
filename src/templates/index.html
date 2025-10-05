@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Task Manager</h1>
+    </header>
+
+    <main>
+        <!-- Add Task Form -->
+        <section class="add-task">
+            <h2>Add New Task</h2>
+            <form id="taskForm" method="POST" action="/add-task">
+                <input type="text" name="title" placeholder="Task Title" required>
+                <textarea name="description" placeholder="Task Description"></textarea>
+                <select name="status">
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <!-- Filter Section: Added here -->
+        <section class="task-filter">
+            <h3>Filter Tasks:</h3>
+            <a href="{{ url_for('home') }}" {% if not current_filter %}style="font-weight:bold;"{% endif %}>All</a> |
+            <a href="{{ url_for('home', status='pending') }}" {% if current_filter=='pending' %}style="font-weight:bold;"{% endif %}>Pending</a> |
+            <a href="{{ url_for('home', status='completed') }}" {% if current_filter=='completed' %}style="font-weight:bold;"{% endif %}>Completed</a>
+        </section>
+
+        <!-- Task List -->
+        <section class="task-list">
+            <h2>All Tasks</h2>
+            <ul id="tasks">
+                {% for task in tasks %}
+                <li>
+                    <strong>{{ task.title }}</strong> - {{ task.description }}
+                    [Status: {{ task.status }}]
+                    <a href="/delete-task/{{ task._id }}" style="color:red; margin-left:10px;">Delete</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Task Manager &copy; 2025</p>
+    </footer>
+</body>
+</html>
